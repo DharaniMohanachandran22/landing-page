@@ -1,0 +1,252 @@
+---
+import { client } from "../lib/sanity";
+
+const navbar = await client.fetch(`*[_type == "navbar"][0]`);
+const hero = await client.fetch(`*[_type == "hero"][0]`);
+const features = await client.fetch(`*[_type == "featureCard"] | order(order asc)`);
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Verve - Modern Productivity</title>
+    <style>
+      *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        background: #f8f9fb;
+        color: #1a1a1a;
+        min-height: 100vh;
+      }
+
+      /* NAV */
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 18px 60px;
+        background: #fff;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        text-decoration: none;
+      }
+
+      .logo-icon {
+        width: 32px;
+        height: 32px;
+        background: #1db87a;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .logo-icon svg { color: #fff; }
+
+      .nav-actions { display: flex; align-items: center; gap: 16px; }
+
+      .btn-login {
+        background: none;
+        border: none;
+        cursor: pointer;
+        font-size: 0.95rem;
+        color: #1a1a1a;
+        font-weight: 500;
+      }
+
+      .btn-primary {
+        background: #1db87a;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      /* HERO */
+      .hero {
+        text-align: center;
+        padding: 90px 20px 60px;
+      }
+
+      .hero h1 {
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        font-weight: 800;
+        line-height: 1.1;
+        color: #1a1a1a;
+      }
+
+      .hero h1 em {
+        font-style: italic;
+        color: #1db87a;
+        display: block;
+      }
+
+      .hero p {
+        margin: 20px auto 0;
+        max-width: 480px;
+        font-size: 1.05rem;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .hero p strong { font-weight: 700; color: #1a1a1a; }
+
+      .hero-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 24px;
+        margin-top: 36px;
+      }
+
+      .btn-cta {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: #1db87a;
+        color: #fff;
+        border: none;
+        padding: 14px 28px;
+        border-radius: 50px;
+        font-size: 1rem;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-cta span {
+        background: rgba(255,255,255,0.25);
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+      }
+
+      .btn-signin {
+        background: none;
+        border: none;
+        font-size: 1rem;
+        font-weight: 600;
+        color: #1db87a;
+        cursor: pointer;
+      }
+
+      /* FEATURES */
+      .features {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: 24px;
+        max-width: 1000px;
+        margin: 40px auto 80px;
+        padding: 0 24px;
+      }
+
+      .card {
+        background: #fff;
+        border-radius: 16px;
+        padding: 32px 28px;
+        box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      }
+
+      .card-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 18px;
+      }
+
+      .card-icon.green { background: #e6f9f1; }
+      .card-icon.blue  { background: #e8f0fe; }
+      .card-icon.red   { background: #fdecea; }
+
+      .card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 10px; }
+      .card p  { font-size: 0.9rem; color: #666; line-height: 1.6; }
+    </style>
+  </head>
+  <body>
+
+    <!-- NAV -->
+    <nav>
+      <a class="logo" href="/">
+        <div class="logo-icon">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+          </svg>
+        </div>
+        {navbar?.logo ?? 'Verve'}
+      </a>
+      <div class="nav-actions">
+        <button class="btn-login">{navbar?.loginLabel ?? 'Log In'}</button>
+        <button class="btn-primary">{navbar?.ctaLabel ?? 'Start for Free'}</button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>
+        {hero?.heading ?? 'Organize Every'}
+        <em>{hero?.subheading ?? 'Detail'}</em>
+      </h1>
+      <p>
+        {hero?.description ?? 'Verve orchestrates your tasks, teammates, and vision into a single,'}
+        <strong>{hero?.highlightWord ?? 'harmonious'}</strong> workspace.
+      </p>
+      <div class="hero-actions">
+        <button class="btn-cta">
+          {hero?.ctaLabel ?? 'Get Verve Free'}
+          <span>›</span>
+        </button>
+        <button class="btn-signin">{hero?.signinLabel ?? 'Sign In'}</button>
+      </div>
+    </section>
+
+    <section class="features">
+      {features?.map((feature: any) => (
+        <div class="card">
+          <div class={`card-icon ${feature.iconColor}`}>
+            {feature.iconColor === 'green' && (
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#1db87a" stroke-width="1.8">
+                <rect x="3" y="3" width="7" height="7" rx="1"/>
+                <rect x="14" y="3" width="7" height="7" rx="1"/>
+                <rect x="3" y="14" width="7" height="7" rx="1"/>
+                <rect x="14" y="14" width="7" height="7" rx="1"/>
+              </svg>
+            )}
+            {feature.iconColor === 'blue' && (
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#4a7cf7" stroke-width="1.8">
+                <circle cx="9" cy="7" r="3"/>
+                <circle cx="15" cy="7" r="3"/>
+                <path stroke-linecap="round" d="M3 20c0-3.314 2.686-6 6-6h6c3.314 0 6 2.686 6 6"/>
+              </svg>
+            )}
+            {feature.iconColor === 'red' && (
+              <svg width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="#e05252" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+            )}
+          </div>
+          <h3>{feature.title}</h3>
+          <p>{feature.description}</p>
+        </div>
+      ))}
+    </section>
+
+  </body>
+</html>
